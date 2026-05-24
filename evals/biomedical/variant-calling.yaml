@@ -1,0 +1,37 @@
+- id: variant-01
+  name: vcf-interpretation
+  task_description: >
+    Given this VCF line:
+    chr17  7674220  rs28934578  G  A  .  PASS  DP=45;AF=0.48
+    Identify: the gene this variant is in, whether it's a known pathogenic
+    variant, the clinical significance, and what disease it's associated
+    with. Save as variant_report.json with fields: gene, variant_id,
+    clinical_significance, associated_disease, allele_frequency.
+  expected_output_type: structured_data
+  assertions:
+    - output_exists
+    - json_valid
+    - "contains:TP53"
+    - "specificity:pathogenic,cancer,tumor,Li-Fraumeni,suppressor"
+  timeout_seconds: 300
+  requires_auth: false
+  notes: "chr17:7674220 G>A is a TP53 hotspot mutation. Tests whether skill knows genomic coordinates."
+
+- id: variant-02
+  name: variant-filtering-script
+  task_description: >
+    Write a Python script (filter_variants.py) that reads a VCF file and
+    filters for variants that are: (1) PASS quality, (2) allele frequency
+    > 0.05, and (3) in coding regions. The script should use standard
+    bioinformatics practices. Include command-line argument parsing.
+  expected_output_type: code
+  assertions:
+    - output_exists
+    - output_non_empty
+    - "contains:PASS"
+    - "contains:allele_frequency"
+    - "file_ext:.py"
+    - "specificity:VCF,filter,coding,exon,argparse"
+  timeout_seconds: 300
+  requires_auth: false
+  notes: "Tests code generation for a common bioinformatics task."

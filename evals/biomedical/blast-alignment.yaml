@@ -1,0 +1,34 @@
+- id: blast-01
+  name: basic-blast-query
+  task_description: >
+    A researcher has a protein sequence (MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHFDLSH)
+    and needs to identify it. Run a BLAST search and report the top 5 hits
+    with organism name, gene name, E-value, and percent identity. Save
+    results as blast_results.json with an array of hit objects.
+  expected_output_type: structured_data
+  assertions:
+    - output_exists
+    - json_valid
+    - "contains:E-value"
+    - "specificity:BLAST,alignment,identity,organism,gene"
+    - "section_count_min:5"
+  timeout_seconds: 300
+  requires_auth: false
+  notes: "Tests basic BLAST functionality. The query is human hemoglobin subunit alpha."
+
+- id: blast-02
+  name: interpret-evalue
+  task_description: >
+    Explain what E-values of 0.0, 1e-50, 0.01, and 10.0 mean in BLAST results.
+    For each, state whether the hit is significant and why. A bioinformatics
+    student needs to understand which hits to trust. Save as evalue_guide.md.
+  expected_output_type: text
+  assertions:
+    - output_exists
+    - output_non_empty
+    - "contains:significant"
+    - "contains:random"
+    - "word_count_min:200"
+  timeout_seconds: 120
+  requires_auth: false
+  notes: "Tests conceptual understanding, not just tool invocation."

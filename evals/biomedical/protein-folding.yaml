@@ -1,0 +1,37 @@
+- id: protein-01
+  name: structure-retrieval
+  task_description: >
+    Retrieve the 3D structure of human insulin (PDB ID: 2HIU) and write
+    a structural summary (structure_summary.md) covering: resolution,
+    number of chains, secondary structure elements, disulfide bonds,
+    and biological assembly. Include the specific residues involved
+    in disulfide bonds.
+  expected_output_type: text
+  assertions:
+    - output_exists
+    - output_non_empty
+    - "contains:2HIU"
+    - "contains:disulfide"
+    - "specificity:insulin,chain,helix,resolution,assembly,cysteine"
+    - "word_count_min:200"
+  timeout_seconds: 300
+  requires_auth: false
+  notes: "Tests PDB data retrieval and structural biology knowledge."
+
+- id: protein-02
+  name: alphafold-query
+  task_description: >
+    A researcher wants to know if AlphaFold has a predicted structure
+    for human BRCA1 (UniProt: P38398). Write a report (alphafold_report.json)
+    with: uniprot_id, gene_name, organism, has_structure, confidence_summary,
+    and key_domains (list of domain names with residue ranges).
+  expected_output_type: structured_data
+  assertions:
+    - output_exists
+    - json_valid
+    - "contains:BRCA1"
+    - "contains:P38398"
+    - "specificity:AlphaFold,confidence,domain,RING,BRCT"
+  timeout_seconds: 300
+  requires_auth: false
+  notes: "Tests AlphaFold DB integration and protein domain knowledge."

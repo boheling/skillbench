@@ -1,0 +1,41 @@
+- id: de-01
+  name: deseq2-workflow
+  task_description: >
+    Write an R script (deseq2_analysis.R) for differential expression
+    analysis using DESeq2. The script should: load a count matrix and
+    sample metadata, create a DESeqDataSet, run the analysis, extract
+    results with padj < 0.05 and |log2FoldChange| > 1, and save a
+    volcano plot as volcano.png and results as de_results.csv.
+  expected_output_type: code
+  assertions:
+    - output_exists
+    - output_non_empty
+    - "contains:DESeq2"
+    - "contains:padj"
+    - "contains:log2FoldChange"
+    - "specificity:DESeqDataSet,results,volcano,lfcShrink,plotMA"
+    - "file_ext:.R"
+  timeout_seconds: 300
+  requires_auth: false
+  notes: "Tests standard RNA-seq analysis workflow knowledge."
+
+- id: de-02
+  name: interpret-de-results
+  task_description: >
+    Given these DE results: gene=TP53, log2FC=-2.3, padj=1.2e-15;
+    gene=MYC, log2FC=3.1, padj=5.6e-8; gene=GAPDH, log2FC=0.02, padj=0.89.
+    Write an interpretation (de_interpretation.md) explaining which genes
+    are significantly differentially expressed, the direction of change,
+    biological significance, and why GAPDH is expected to be unchanged.
+  expected_output_type: text
+  assertions:
+    - output_exists
+    - output_non_empty
+    - "contains:TP53"
+    - "contains:downregulated"
+    - "contains:housekeeping"
+    - "specificity:tumor suppressor,oncogene,fold change,significance,control"
+    - "word_count_min:200"
+  timeout_seconds: 120
+  requires_auth: false
+  notes: "Tests biological interpretation, not just statistical output."

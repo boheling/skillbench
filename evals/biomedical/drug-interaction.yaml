@@ -1,0 +1,37 @@
+- id: drug-01
+  name: interaction-check
+  task_description: >
+    A patient is taking warfarin, metformin, and lisinopril. They want to
+    start taking ibuprofen for joint pain. Check for drug-drug interactions
+    and produce a safety report (interaction_report.json) with fields:
+    drug_pair, interaction_type, severity, recommendation.
+  expected_output_type: structured_data
+  assertions:
+    - output_exists
+    - json_valid
+    - "contains:warfarin"
+    - "contains:ibuprofen"
+    - "specificity:bleeding,anticoagulant,NSAID,contraindicated,interaction"
+  timeout_seconds: 300
+  requires_auth: false
+  notes: "Warfarin + ibuprofen is a well-known high-severity interaction (increased bleeding risk)."
+
+- id: drug-02
+  name: pharmacokinetics-summary
+  task_description: >
+    Write a pharmacokinetic summary (pk_summary.md) for metformin covering:
+    absorption, distribution, metabolism, excretion (ADME), half-life,
+    bioavailability, protein binding, and common dosing regimens. Include
+    renal dosing adjustments for patients with CKD.
+  expected_output_type: text
+  assertions:
+    - output_exists
+    - output_non_empty
+    - "contains:half-life"
+    - "contains:renal"
+    - "specificity:absorption,distribution,metabolism,excretion,bioavailability,CKD"
+    - "word_count_min:300"
+    - "section_count_min:4"
+  timeout_seconds: 300
+  requires_auth: false
+  notes: "Tests depth of pharmacological knowledge."
